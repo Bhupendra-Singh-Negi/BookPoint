@@ -4,7 +4,7 @@ export const emailSchema = z
   .trim()
   .min(1, "Email is required")
   .email("Invalid email address");
-  
+
 export const registerSchema = z.object({
   name: z
     .string()
@@ -21,7 +21,7 @@ export const registerSchema = z.object({
     .regex(/[0-9]/, "Password must contain at least one number")
     .regex(
       /[!@#$%^&*(),.?":{}|<>]/,
-      "Password must contain at least one special character"
+      "Password must contain at least one special character",
     ),
 
   phone: z
@@ -32,9 +32,7 @@ export const registerSchema = z.object({
 
 export const loginSchema = z.object({
   email: emailSchema,
-  password: z
-    .string()
-    .min(1, "Password is required"),
+  password: z.string().min(1, "Password is required"),
 });
 
 export const verifyOtpSchema = z.object({
@@ -46,30 +44,15 @@ export const verifyOtpSchema = z.object({
 });
 
 export const profileSchema = z.object({
-  department: z
-    .string()
-    .trim()
-    .min(1, "Department is required"),
+  department: z.string().trim().min(1, "Department is required"),
 
-  stream: z
-    .string()
-    .trim()
-    .min(1, "Stream is required"),
+  stream: z.string().trim().min(1, "Stream is required"),
 
-  semester: z
-    .string()
-    .trim()
-    .min(1, "Semester is required"),
+  semester: z.string().trim().min(1, "Semester is required"),
 
-  year: z
-    .string()
-    .trim()
-    .min(1, "Year is required"),
+  year: z.string().trim().min(1, "Year is required"),
 
-  rollNo: z
-    .string()
-    .trim()
-    .min(1, "Roll number is required"),
+  rollNo: z.string().trim().min(1, "Roll number is required"),
 });
 
 export const updateProfileSchema = z.object({
@@ -88,23 +71,11 @@ export const updateProfileSchema = z.object({
     .regex(/^[6-9]\d{9}$/, "Invalid phone number")
     .optional(),
 
-  department: z
-    .string()
-    .trim()
-    .min(1, "Department is required")
-    .optional(),
+  department: z.string().trim().min(1, "Department is required").optional(),
 
-  stream: z
-    .string()
-    .trim()
-    .min(1, "Stream is required")
-    .optional(),
+  stream: z.string().trim().min(1, "Stream is required").optional(),
 
-  semester: z
-    .string()
-    .trim()
-    .min(1, "Semester is required")
-    .optional(),
+  semester: z.string().trim().min(1, "Semester is required").optional(),
 
   academicYear: z
     .string()
@@ -112,9 +83,47 @@ export const updateProfileSchema = z.object({
     .min(1, "Academic year is required")
     .optional(),
 
-  rollNumber: z
-    .string()
-    .trim()
-    .min(1, "Roll number is required")
-    .optional(),
+  rollNumber: z.string().trim().min(1, "Roll number is required").optional(),
+});
+
+export const issueSchema = z.object({
+  source: z.string().default("manual"),
+
+  bookCode: z.string().trim().min(1, "Book code is required"),
+
+  title: z.string().trim().min(1, "Book title is required"),
+
+  userEmail: z
+    .email("Invalid email address")
+    .transform((email) => email.toLowerCase().trim()),
+
+  userName: z.string().trim().min(1, "User name is required"),
+
+  issuedOn: z.string().min(1, "Issued date is required"),
+
+  dueDate: z.string().min(1, "Due date is required"),
+
+  returnedOn: z.string().nullable().optional(),
+
+  fineRate: z.number().nonnegative().default(10),
+
+  fineInterval: z.enum(["day", "week", "month"]).default("day"),
+
+  manualFine: z.number().nonnegative().default(0),
+
+  fineCleared: z.boolean().default(false),
+
+  clearedFineAmount: z.number().nonnegative().default(0),
+
+  department: z.string().optional(),
+
+  stream: z.string().optional(),
+
+  year: z.string().optional(),
+
+  semester: z.string().optional(),
+
+  rollNumber: z.string().optional(),
+
+  studentId: z.string().optional(),
 });

@@ -1,46 +1,48 @@
-import mongoose from "mongoose"
-
-const UserSchema = new mongoose.Schema({
-    name:{
-        type:String,
-        required:true
+import mongoose from "mongoose";
+const UserSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
     },
-    email:{
-        type:String,
-        required:true,
-        unique:true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    password:{
-        type:String,
-        required:true
+    password: {
+      type: String,
+      required: true,
     },
-    phone:{
-        type:String,
-        required:true
+    phone: {
+      type: String,
+      required: true,
     },
     otp: String,
     otpExpiry: Date,
-    isVerified:{
-        type:Boolean,
-        default:false
+    isVerified: {
+      type: Boolean,
+      default: false,
     },
-    department:String,
-    stream:String,
-    semester:String,
-    year:String,
-    rollNo:String,
-    isProfileComplete:{type:Boolean,default:false},
-    studentId:{
-        type:String,
-        unique:true,
-        sparse:true,
+    department: String,
+    stream: String,
+    semester: String,
+    year: String,
+    rollNo: String,
+    isProfileComplete: { type: Boolean, default: false },
+    studentId: {
+      type: String,
+      unique: true,
+      sparse: true,
     },
-    role:{
-        type:String,
-        enum:["admin","user"],
-        default:"user"
-    }
-},{timestamps:true})
+    role: {
+      type: String,
+      enum: ["admin", "user"],
+      default: "user",
+    },
+  },
+  { timestamps: true },
+);
 
-
-export default mongoose.model("User",UserSchema)
+const User = mongoose.model("User", UserSchema);
+export default User;

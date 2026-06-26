@@ -107,7 +107,7 @@ export const completeProfile = async (req, res) => {
       semester,
       year,
       rollNo,
-      isProfileCompleted: true,
+      isProfileComplete: true,
     });
 
     await user.save();
@@ -115,6 +115,7 @@ export const completeProfile = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "User profile completed",
+      user
     });
   } catch (error) {
     console.log("Error in completeprofile: ", error.message);
@@ -223,11 +224,9 @@ export const updateProfile = async (req, res) => {
       const normalizedEmail = email.trim().toLowerCase();
       if (normalizedEmail !== user.email.toLowerCase()) {
         if (user.role === "user") {
-          return res
-            .status(400)
-            .json({
-              message: "Students are not allowed to change their email address",
-            });
+          return res.status(400).json({
+            message: "Students are not allowed to change their email address",
+          });
         }
         if (
           await User.findOne({ email: normalizedEmail, _id: { $ne: user._id } })
@@ -320,23 +319,23 @@ export const registerAdmin = async (req, res) => {
   }
 };
 
-export const logout= async(req,res)=>{
+export const logout = async (req, res) => {
   try {
-    const options={
-      httpOnly:true,
-      maxAge:0
-    }
-    res.clearCookie("token",options)
+    const options = {
+      httpOnly: true,
+      maxAge: 0,
+    };
+    res.clearCookie("token", options);
     res.status(200).json({
-      success:true,
-      message:"Logout successfully"
-    })
+      success: true,
+      message: "Logout successfully",
+    });
   } catch (error) {
     console.log("Error in logout: ", error.message);
     res.status(500).json({
-      success:false,
-      message:"Error in logout",
-      error:error.message
-    })
+      success: false,
+      message: "Error in logout",
+      error: error.message,
+    });
   }
-}
+};
